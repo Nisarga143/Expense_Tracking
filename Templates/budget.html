@@ -1,0 +1,51 @@
+
+{% extends "base.html" %}
+
+{% block title %}Monthly Budget{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+    <h2>Monthly Budget Manager</h2>
+
+    <p class="text-muted">
+        Set a spending limit for {{ budget.month if budget else "this month" }}.
+    </p>
+
+    <form method="POST">
+
+        <label>Monthly Budget Amount (₹)</label>
+
+        <input type="number" name="amount"
+               min="0.01" step="0.01"
+               value="{{ budget.amount if budget else '' }}"
+               class="form-control mb-3" required>
+
+        <button class="btn btn-primary w-100">
+            Save Budget
+        </button>
+
+    </form>
+
+    <hr>
+
+    <h5>Monthly Expenses</h5>
+    <h3>₹{{ "%.2f"|format(expenses) }}</h3>
+
+    <h5>Remaining Budget</h5>
+    <h3>₹{{ "%.2f"|format(remaining) }}</h3>
+
+    {% if budget and expenses > budget.amount %}
+        <div class="alert alert-danger mt-3">
+            Warning! You have exceeded your monthly budget.
+        </div>
+    {% elif budget %}
+        <div class="alert alert-success mt-3">
+            You are within your monthly budget.
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

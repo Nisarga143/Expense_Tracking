@@ -1,0 +1,94 @@
+
+{% extends "base.html" %}
+
+{% block title %}Transaction History{% endblock %}
+
+{% block content %}
+
+<h2>Transaction History</h2>
+
+<form method="GET" class="row g-2 mb-4">
+
+    <div class="col-md-4">
+        <select name="type" class="form-select">
+            <option value="">All Types</option>
+            <option value="Income">Income</option>
+            <option value="Expense">Expense</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <select name="category" class="form-select">
+            <option value="">All Categories</option>
+            <option>Food</option>
+            <option>Travel</option>
+            <option>Shopping</option>
+            <option>Bills</option>
+            <option>Education</option>
+            <option>Health</option>
+            <option>Entertainment</option>
+            <option>Salary</option>
+            <option>Business</option>
+            <option>Other</option>
+        </select>
+    </div>
+
+    <div class="col-md-4">
+        <button class="btn btn-primary">Filter</button>
+        <a href="{{ url_for('transactions') }}"
+           class="btn btn-secondary">Reset</a>
+    </div>
+
+</form>
+
+<div class="summary-card table-responsive">
+
+<table class="table table-hover">
+
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Amount</th>
+            <th>Category</th>
+            <th>Type</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for t in transactions %}
+    <tr>
+        <td>{{ t.title }}</td>
+        <td>₹{{ "%.2f"|format(t.amount) }}</td>
+        <td>{{ t.category }}</td>
+        <td>{{ t.transaction_type }}</td>
+        <td>{{ t.transaction_date }}</td>
+
+        <td>
+            <form method="POST"
+                  action="{{ url_for('delete_transaction', id=t.id) }}"
+                  onsubmit="return confirm('Delete this transaction?')">
+                <button class="btn btn-danger btn-sm">
+                    Delete
+                </button>
+            </form>
+        </td>
+    </tr>
+
+    {% else %}
+    <tr>
+        <td colspan="6">No transactions found.</td>
+    </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+</div>
+
+<a href="{{ url_for('export') }}"
+   class="btn btn-success mt-3">Export CSV</a>
+
+{% endblock %}

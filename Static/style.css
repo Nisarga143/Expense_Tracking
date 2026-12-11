@@ -1,0 +1,95 @@
+
+body {
+    background-color: #f4f6fa;
+    font-family: Arial, sans-serif;
+    color: #222;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 21px;
+}
+
+.nav-link {
+    font-weight: 500;
+}
+
+.auth-box,
+.form-box {
+    background: white;
+    max-width: 550px;
+    margin: 45px auto;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.auth-box {
+    max-width: 420px;
+}
+
+.auth-box h2,
+.form-box h2 {
+    margin-bottom: 12px;
+    font-weight: bold;
+}
+
+.summary-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 14px rgba(0,0,0,0.06);
+    height: 100%;
+}
+
+.summary-card h2,
+.summary-card h3 {
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.income {
+    border-left: 5px solid #16a36a;
+}
+
+.expense {
+    border-left: 5px solid #e34e5b;
+}
+
+.balance {
+    border-left: 5px solid #3478db;
+}
+
+.progress {
+    height: 14px;
+    border-radius: 10px;
+}
+
+.btn {
+    border-radius: 7px;
+}
+
+table {
+    vertical-align: middle !important;
+}
+
+label {
+    font-weight: 600;
+    margin-bottom: 7px;
+}
+
+@media(max-width: 600px) {
+    .auth-box,
+    .form-box {
+        margin: 20px auto;
+        padding: 20px;
+    }
+
+    .navbar {
+        padding: 12px !important;
+    }
+
+    .navbar .d-flex {
+        gap: 5px !important;
+    }
+}

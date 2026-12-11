@@ -1,0 +1,60 @@
+
+{% extends "base.html" %}
+
+{% block title %}Add Transaction{% endblock %}
+
+{% block content %}
+
+<div class="form-box">
+
+<h2>Add New Transaction</h2>
+
+<form method="POST">
+
+    <label>Transaction Title</label>
+    <input type="text" name="title" maxlength="150"
+           class="form-control mb-3" required>
+
+    <label>Amount (₹)</label>
+    <input type="number" name="amount" step="0.01"
+           min="0.01" max="9999999999.99"
+           class="form-control mb-3" required>
+
+    <label>Transaction Type</label>
+    <select name="transaction_type"
+            class="form-select mb-3" required>
+        <option value="Expense">Expense</option>
+        <option value="Income">Income</option>
+    </select>
+
+    <label>Category</label>
+    <select name="category" class="form-select mb-3" required>
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Bills</option>
+        <option>Education</option>
+        <option>Health</option>
+        <option>Entertainment</option>
+        <option>Salary</option>
+        <option>Business</option>
+        <option>Other</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" name="transaction_date"
+           max="{{ '' }}" class="form-control mb-3" required>
+
+    <label>Note</label>
+    <textarea name="note" maxlength="300"
+              class="form-control mb-3"></textarea>
+
+    <button class="btn btn-primary w-100">
+        Save Transaction
+    </button>
+
+</form>
+
+</div>
+
+{% endblock %}
